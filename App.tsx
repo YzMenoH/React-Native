@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { createStaticNavigation } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+import Home from './telas/Home';
+import TelaPerfil from './telas/TelaPerfil';
+
+
+const RootStack = createNativeStackNavigator({
+  screens: {
+    Home: Home,
+    TelaPerfil: TelaPerfil,
+  },
+
+    screenOptions: {
+    headerStyle: { backgroundColor: '#0f1129ff' },
+    headerTintColor: '#fff',
+    headerTitleAlign: 'center',
   },
 });
+
+const Navigation = createStaticNavigation(RootStack);
+
+export default function App() {
+  return <Navigation />;
+}
+
