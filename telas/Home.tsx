@@ -7,7 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 
 
 export default function Home() {
-  const logoP =  require("../assets/perfil.png");
+  const logoPadrao =  require("../assets/perfil.png");
   const navigation = useNavigation();
 
   const [status, setStatus] = useState<string>('');
@@ -50,11 +50,11 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-         <View style={styles.fotoP}>
+         <View style={styles.foto}>
     {imageUri ? (
-        <Image source={{ uri: imageUri }} style={styles.logo} />
+        <Image source={{ uri: imageUri }} style={styles.logoPadrao} />
     ) : (
-        <Image source={logoP} style={styles.logo} />
+        <Image source={logoPadrao} style={styles.logoPadrao} />
     )}
     </View>
 
@@ -100,7 +100,8 @@ const styles = StyleSheet.create({
 container:{
   flex:1,
   alignItems:"center",
-  justifyContent:"center"
+  justifyContent:"center",
+  backgroundColor: '#272727ff'
 },
 
 titulo:{
@@ -112,14 +113,15 @@ color:"black",
 },
 
 btn:{
- backgroundColor:"#333333",
- width:"32%",
- height:35,
- borderRadius:30,
+ backgroundColor:"#6f2fd4ff",
+ width:"auto",
+ height:"auto",
+ borderRadius:20,
+ padding:10,
  marginTop:10,
  alignItems:"center",
+ paddingHorizontal: 50,
  justifyContent:"center",
- boxShadow: '0px 4px 5px #ffe100ff', 
 
 },
 
@@ -131,14 +133,15 @@ txtBtn:{
 },
 
 btn2:{
- backgroundColor:"#333333",
- width:"50%",
- height:45,
- borderRadius:45,
+ backgroundColor:"#6f2fd4ff",
+ width:"auto",
+ height:"auto",
+ borderRadius:20,
+ padding:10,
  marginTop:10,
  alignItems:"center",
+ paddingHorizontal: 80,
  justifyContent:"center",
- boxShadow: '0px 4px 5px #ffe100ff', 
 
 },
 
@@ -146,7 +149,7 @@ txtBtn2:{
  color:"white",
  fontWeight:"bold",
  textAlign:"center",
- fontSize:28,
+ fontSize:20,
 },
 
 status:{
@@ -160,37 +163,33 @@ imagem:{
   height:200,
 },
 
-fotoP:{
+foto:{
   alignItems:'center',
   justifyContent:'center',
-  width:150,
-  height:150,
-  backgroundColor:"white",
-  borderRadius:75, 
+  width:250,
+  height:250,
   marginBottom:20,
-  borderWidth: 4,
-  borderColor: 'black',
   overflow:'hidden',
-  boxShadow: '0px 4px 6px #ffe100ff', 
+  borderRadius: 50
 
 },
 
-logo:{
-  width:150,
-  height:150,
-  marginTop:20
+logoPadrao:{
+  width: "100%",
+  height: "100%",
+  resizeMode: "cover",
 },
 
 input:{
-  width: "80%",
+  width: "70%",
   height: 45,
-  backgroundColor: "#f0f0f0",
+  backgroundColor: '#4e4e4eff',
   borderRadius: 10,
   paddingHorizontal: 15,
   fontSize: 18,
   marginBottom: 10,
   borderWidth: 1,
-  borderColor: "#ccc",
+  borderColor: "#aaaaaaff",
 },
 
 })
